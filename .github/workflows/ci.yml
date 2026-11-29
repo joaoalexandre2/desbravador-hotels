@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Dependências
+        run: npm ci
+
+      # O Create React App trata avisos como erro quando CI=true. O único aviso hoje vem
+      # de uma dependência ("Critical dependency: the request of a dependency is an
+      # expression"), não do código do projeto, então o build roda com CI=false.
+      - name: Build
+        run: npm run build
+        env:
+          CI: false

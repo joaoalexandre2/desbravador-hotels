@@ -74,8 +74,7 @@ npm run build
 - **Dados externos:** os hotéis vêm de um MockAPI público. Se esse serviço sair do ar, a listagem não carrega.
 - **Reserva sem backend:** a reserva existe só no navegador. Recarregar a página pode perder o que foi preenchido.
 - **Pagamento não integrado:** os dados do cartão não são enviados nem validados por um serviço de pagamento.
-- **`App.js` sem uso:** o `index.js` monta o `AppRouter` diretamente, então o componente `App` não é usado.
-- **Testes:** a configuração de testes existe, mas o projeto não tem uma suíte de testes que cubra o fluxo de reserva.
+- **Testes:** a configuração de testes existe, mas o projeto não tem uma suíte de testes que cubra o fluxo de reserva. O CI do GitHub Actions roda só o build.
 
 ## Funcionalidades futuras
 
