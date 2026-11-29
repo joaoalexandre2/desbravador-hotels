@@ -1,70 +1,84 @@
-# Getting Started with Create React App
+# Desbravador Hotels
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Site de hotéis em React com busca, detalhes de cada hotel, escolha de quartos e um fluxo de reserva em etapas (dados do hóspede, pagamento e resumo). Os dados dos hotéis vêm de uma API de teste, e o fluxo de reserva roda só no navegador.
 
-## Available Scripts
+🔗 **Demo:** [desbravador-hotels.vercel.app](https://desbravador-hotels.vercel.app)
 
-In the project directory, you can run:
+## Estado das funcionalidades
 
-### `npm start`
+| Funcionalidade | Status |
+|---|---|
+| Listagem de hotéis, com busca e filtro de cidade | Implementado |
+| Página de detalhes do hotel, com galeria, comodidades e descrição | Implementado |
+| Escolha de quartos por hotel | Implementado |
+| Fluxo de reserva em etapas: hóspede, pagamento e resumo | Implementado no navegador |
+| Busca salva no `localStorage` | Implementado |
+| Envio de reserva para um backend | Planejado. Não há backend de reservas. |
+| Integração com gateway de pagamento | Planejado. O formulário de pagamento não envia dados a nenhum serviço. |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tecnologias
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React 19, com Create React App (`react-scripts` 5)
+- React Router 6, para as rotas
+- React Datepicker e `date-fns`, para as datas da reserva
+- `react-input-mask`, para máscaras de CPF, cartão e telefone
+- React Icons
+- Testes com Testing Library e Jest DOM
 
-### `npm test`
+## Arquitetura
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **`src/services/hotelService.js`:** busca os hotéis no MockAPI, que é uma API de teste.
+- **`src/mock/hotelsMock.js`:** dados de exemplo, usados como base de desenvolvimento.
+- **`src/context/ReservationContext.jsx`:** guarda a reserva em andamento enquanto o usuário passa pelas etapas.
+- **`src/router.jsx`:** define as rotas do site.
+- **`src/pages`:** telas de busca, detalhes, quartos e as três etapas da reserva.
+- **`src/components`:** peças reutilizáveis, como `HotelCard`, `RoomCard`, `SearchBar`, `Stepper` e a galeria.
 
-### `npm run build`
+```
+src/
+├── components/   # cards, galeria, barra de busca e etapas
+├── context/      # estado da reserva
+├── mock/         # dados de exemplo
+├── pages/        # telas e etapas da reserva
+├── services/     # chamadas à API de hotéis
+└── router.jsx    # rotas
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Como executar
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Pré-requisito: Node.js 18 ou superior.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/joaoalexandre2/desbravador-hotels.git
+cd desbravador-hotels
+npm install
+npm start
+```
 
-### `npm run eject`
+O site abre em `http://localhost:3000`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Para rodar os testes:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm test
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Para gerar o build de produção:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm run build
+```
 
-## Learn More
+## Limitações conhecidas
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **Dados externos:** os hotéis vêm de um MockAPI público. Se esse serviço sair do ar, a listagem não carrega.
+- **Reserva sem backend:** a reserva existe só no navegador. Recarregar a página pode perder o que foi preenchido.
+- **Pagamento não integrado:** os dados do cartão não são enviados nem validados por um serviço de pagamento.
+- **Rotas repetidas:** `src/router.jsx` tem definições de rotas repetidas, restos de versões anteriores. Limpar esse arquivo é o próximo passo de manutenção.
+- **Testes:** a configuração de testes existe, mas o projeto não tem uma suíte de testes que cubra o fluxo de reserva.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Funcionalidades futuras
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Backend próprio para hotéis e reservas, com disponibilidade real de quartos por datas.
+- Integração com um gateway de pagamento em modo de teste.
+- Testes do fluxo de reserva de ponta a ponta.
